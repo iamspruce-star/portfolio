@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachel P Marquez — IT & Application Support Specialist</title>
+
+<style>
+/* ============================================================
+   ROOT / THEME TOKENS
+   Edit these variables to quickly re-theme the whole site.
+   ============================================================ */
+:root{
+  --spruce-950:#0d1f1a;
+  --spruce-900:#123024;
+  --spruce-800:#17402f;
+  --spruce-700:#1f5239;
+  --spruce-600:#2c6b48;
+  --spruce-500:#3d8a5c;
+  --spruce-400:#5cae78;
+  --mint-100:#eaf6ee;
+  --mint-50:#f6fbf7;
+  --paper:#fbfaf7;
+  --ink-900:#10211b;
+  --ink-700:#334a41;
+  --ink-500:#5c7267;
+  --line:#dde7e0;
+  --card:#ffffff;
+  --accent-glow: rgba(61,138,92,0.18);
+  --radius-lg:18px;
+  --radius-md:12px;
+  --radius-sm:8px;
+  --shadow-sm: 0 1px 2px rgba(16,33,27,0.06);
+  --shadow-md: 0 8px 24px rgba(16,33,27,0.08);
+  --shadow-lg: 0 20px 48px rgba(16,33,27,0.14);
+  --maxw:1120px;
+  --font-display: 'Iowan Old Style','Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink-900);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3,h4{ font-family:var(--font-display); margin:0; line-height:1.15; }
+p{ margin:0; }
+
+::selection{ background:var(--spruce-400); color:#fff; }
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--spruce-500);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 28px;
+}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--spruce-600);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--spruce-500);
+  box-shadow:0 0 0 4px var(--accent-glow);
+}
+
+section{ padding:96px 0; position:relative; }
+.section-head{ max-width:640px; margin-bottom:52px; }
+.section-title{ font-size:clamp(28px,4vw,38px); font-weight:600; color:var(--spruce-950); }
+.section-sub{ margin-top:12px; color:var(--ink-500); font-size:16.5px; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+header.site-nav{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(251,250,247,0.82);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.3s ease, box-shadow 0.3s ease;
+}
+header.site-nav.scrolled{
+  border-bottom-color:var(--line);
+  box-shadow:0 2px 16px rgba(16,33,27,0.05);
+}
+.nav-inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:16px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.nav-logo{
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:0.02em;
+  color:var(--spruce-950);
+  display:flex; align-items:center; gap:8px;
+}
+.nav-logo .dot{ color:var(--spruce-500); }
+.nav-links{ display:flex; gap:2px; align-items:center; }
+.nav-links a{
+  font-size:14px;
+  font-weight:500;
+  color:var(--ink-700);
+  padding:9px 14px;
+  border-radius:999px;
+  transition:background 0.2s ease, color 0.2s ease;
+}
+.nav-links a:hover{ background:var(--mint-100); color:var(--spruce-800); }
+.nav-cta{
+  margin-left:8px;
+  background:var(--spruce-900);
+  color:#fff !important;
+  padding:10px 18px !important;
+  border-radius:999px;
+  font-weight:600 !important;
+}
+.nav-cta:hover{ background:var(--spruce-700) !important; }
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none; border:none; cursor:pointer; padding:8px;
+}
+.nav-toggle span{ width:22px; height:2px; background:var(--spruce-950); border-radius:2px; transition:0.25s ease; }
+.nav-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2){ opacity:0; }
+.nav-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:168px 0 100px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 700px 420px at 82% -8%, var(--accent-glow), transparent 60%),
+    linear-gradient(180deg, var(--mint-50) 0%, var(--paper) 100%);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:56px;
+  align-items:center;
+}
+.status-pill{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--spruce-700);
+  background:var(--mint-100);
+  border:1px solid var(--line);
+  padding:7px 14px 7px 10px;
+  border-radius:999px;
+  margin-bottom:26px;
+}
+.status-pill .pulse{
+  width:8px; height:8px; border-radius:50%;
+  background:var(--spruce-500);
+  position:relative;
+}
+.status-pill .pulse::after{
+  content:"";
+  position:absolute; inset:-4px;
+  border-radius:50%;
+  border:2px solid var(--spruce-500);
+  animation:pulse-ring 2.2s cubic-bezier(0.2,0.6,0.4,1) infinite;
+}
+@keyframes pulse-ring{
+  0%{ transform:scale(0.6); opacity:0.9; }
+  100%{ transform:scale(1.9); opacity:0; }
+}
+.hero h1{
+  font-size:clamp(38px,5.4vw,60px);
+  font-weight:600;
+  color:var(--spruce-950);
+  letter-spacing:-0.01em;
+}
+.hero h1 .accent{ color:var(--spruce-500); font-style:italic; }
+.hero-lede{
+  margin-top:22px;
+  font-size:18px;
+  color:var(--ink-700);
+  max-width:520px;
+}
+.hero-meta{
+  display:flex; flex-wrap:wrap; gap:10px 22px;
+  margin-top:28px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--ink-500);
+}
+.hero-meta span{ display:flex; align-items:center; gap:7px; }
+.hero-actions{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:15px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.btn-primary{
+  background:var(--spruce-900);
+  color:#fff;
+  box-shadow:var(--shadow-md);
+}
+.btn-primary:hover{ background:var(--spruce-700); transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+.btn-ghost{
+  background:transparent;
+  border-color:var(--line);
+  color:var(--spruce-900);
+}
+.btn-ghost:hover{ border-color:var(--spruce-500); background:var(--mint-100); transform:translateY(-2px); }
+
+/* Hero side card — "system status" motif fitting her IT-support background */
+.hero-card{
+  background:var(--spruce-950);
+  border-radius:var(--radius-lg);
+  padding:28px;
+  box-shadow:var(--shadow-lg);
+  color:#eafaf0;
+  position:relative;
+  overflow:hidden;
+}
+.hero-card::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 20% 0%, rgba(92,174,120,0.25), transparent 55%);
+  pointer-events:none;
+}
+.hero-card-top{
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:11.5px;
+  color:#8fbfa2;
+  margin-bottom:18px;
+}
+.hero-card-dots{ display:flex; gap:6px; }
+.hero-card-dots span{ width:8px; height:8px; border-radius:50%; background:#2f5544; }
+.hero-photo-wrap{
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  aspect-ratio:4/4.6;
+  margin-bottom:18px;
+  background:#0a1712;
+}
+.hero-photo-wrap img{ width:100%; height:100%; object-fit:cover; }
+.hero-card-row{
+  display:flex; justify-content:space-between;
+  font-family:var(--font-mono); font-size:12.5px;
+  padding:9px 0;
+  border-top:1px solid rgba(255,255,255,0.08);
+  color:#c7e6d2;
+}
+.hero-card-row b{ color:#fff; font-weight:600; }
+.hero-card-row .ok{ color:var(--spruce-400); }
+
+/* ============================================================
+   MARQUEE STRIP (tools she's fluent in — quick scanning value)
+   ============================================================ */
+.strip{
+  background:var(--spruce-950);
+  overflow:hidden;
+  padding:16px 0;
+  border-top:1px solid var(--spruce-800);
+  border-bottom:1px solid var(--spruce-800);
+}
+.strip-track{
+  display:flex;
+  gap:48px;
+  white-space:nowrap;
+  width:max-content;
+  animation:scroll-left 32s linear infinite;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:#a9d2b8;
+  letter-spacing:0.03em;
+}
+.strip-track span{ display:flex; align-items:center; gap:10px; }
+.strip-track span::before{ content:"◆"; color:var(--spruce-500); font-size:9px; }
+@keyframes scroll-left{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:64px;
+  align-items:start;
+}
+.about-lead{
+  font-size:19px;
+  color:var(--ink-700);
+  font-family:var(--font-display);
+  line-height:1.55;
+}
+.about-lead strong{ color:var(--spruce-800); font-weight:600; }
+.about-stats{
+  margin-top:36px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.stat-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:20px 16px;
+  text-align:left;
+}
+.stat-num{
+  font-family:var(--font-display);
+  font-size:30px;
+  font-weight:700;
+  color:var(--spruce-700);
+}
+.stat-label{
+  font-size:12.5px;
+  color:var(--ink-500);
+  margin-top:4px;
+}
+.about-timeline-mini{
+  border-left:2px solid var(--line);
+  padding-left:28px;
+  display:flex; flex-direction:column; gap:26px;
+}
+.tl-item{ position:relative; }
+.tl-item::before{
+  content:"";
+  position:absolute; left:-33px; top:4px;
+  width:10px; height:10px; border-radius:50%;
+  background:var(--paper);
+  border:2px solid var(--spruce-500);
+}
+.tl-item .tl-role{ font-weight:600; color:var(--spruce-950); font-size:15.5px; }
+.tl-item .tl-org{ color:var(--spruce-600); font-size:13.5px; font-family:var(--font-mono); margin-top:2px; }
+.tl-item p{ margin-top:8px; color:var(--ink-500); font-size:14.5px; }
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+}
+.skill-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:28px;
+  transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.skill-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-lg);
+  border-color:var(--spruce-400);
+}
+.skill-icon{
+  width:42px; height:42px;
+  border-radius:11px;
+  background:var(--mint-100);
+  color:var(--spruce-700);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:15px;
+  margin-bottom:18px;
+}
+.skill-card h3{ font-size:18px; color:var(--spruce-950); font-weight:600; margin-bottom:12px; }
+.tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.tag{
+  font-size:12.5px;
+  font-family:var(--font-mono);
+  background:var(--mint-50);
+  border:1px solid var(--line);
+  color:var(--ink-700);
+  padding:5px 10px;
+  border-radius:6px;
+  transition:background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.skill-card:hover .tag{ border-color:var(--spruce-400); }
+.tag:hover{ background:var(--spruce-600); color:#fff; border-color:var(--spruce-600); }
+
+/* ============================================================
+   EXPERIENCE (timeline)
+   ============================================================ */
+.timeline{
+  position:relative;
+  padding-left:40px;
+}
+.timeline::before{
+  content:"";
+  position:absolute; left:9px; top:6px; bottom:6px;
+  width:2px;
+  background:linear-gradient(var(--spruce-500), var(--line));
+}
+.exp-item{
+  position:relative;
+  padding-bottom:44px;
+}
+.exp-item:last-child{ padding-bottom:0; }
+.exp-dot{
+  position:absolute; left:-40px; top:4px;
+  width:20px; height:20px;
+  border-radius:50%;
+  background:var(--paper);
+  border:2px solid var(--spruce-500);
+  display:flex; align-items:center; justify-content:center;
+}
+.exp-dot::after{ content:""; width:7px; height:7px; border-radius:50%; background:var(--spruce-500); }
+.exp-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:26px 28px;
+  transition:box-shadow 0.25s ease, transform 0.25s ease;
+}
+.exp-card:hover{ box-shadow:var(--shadow-md); transform:translateX(4px); }
+.exp-top{
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;
+  margin-bottom:6px;
+}
+.exp-role{ font-size:19px; font-weight:600; color:var(--spruce-950); }
+.exp-date{
+  font-family:var(--font-mono); font-size:12.5px;
+  color:#fff; background:var(--spruce-700);
+  padding:4px 11px; border-radius:999px;
+  white-space:nowrap;
+}
+.exp-org{ color:var(--spruce-600); font-weight:600; font-size:14.5px; margin-bottom:14px; }
+.exp-list{ display:flex; flex-direction:column; gap:9px; }
+.exp-list li{
+  font-size:14.5px;
+  color:var(--ink-700);
+  padding-left:18px;
+  position:relative;
+}
+.exp-list li::before{
+  content:"›";
+  position:absolute; left:0; top:-1px;
+  color:var(--spruce-500);
+  font-weight:700;
+}
+.exp-list li b{ color:var(--spruce-900); font-weight:600; }
+.exp-card.collapsed .exp-list li:nth-child(n+4){ display:none; }
+.exp-toggle{
+  margin-top:14px;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--spruce-600);
+  background:none; border:none; cursor:pointer;
+  padding:0;
+  display:flex; align-items:center; gap:5px;
+}
+.exp-toggle:hover{ color:var(--spruce-800); text-decoration:underline; }
+
+/* ============================================================
+   EDUCATION + CERTIFICATIONS
+   ============================================================ */
+.split-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  align-items:start;
+}
+.info-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:30px;
+  height:100%;
+}
+.info-card h3{
+  font-size:20px; color:var(--spruce-950); font-weight:600;
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:22px;
+}
+.info-card h3 .ic{
+  width:34px; height:34px; border-radius:9px;
+  background:var(--spruce-900); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px;
+}
+.edu-block{ margin-bottom:6px; }
+.edu-degree{ font-weight:600; color:var(--spruce-950); font-size:16px; }
+.edu-school{ color:var(--ink-500); font-size:14px; margin-top:4px; }
+
+.cert-list{ display:flex; flex-direction:column; gap:0; }
+.cert-list li{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+}
+.cert-list li:last-child{ border-bottom:none; padding-bottom:0; }
+.cert-name{ color:var(--ink-900); font-weight:500; }
+.cert-year{
+  font-family:var(--font-mono); font-size:12px;
+  color:var(--spruce-600); background:var(--mint-100);
+  padding:3px 9px; border-radius:6px; white-space:nowrap;
+}
+.badge-primary{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--spruce-900); color:#fff;
+  padding:12px 16px; border-radius:var(--radius-sm);
+  font-size:14px; font-weight:600;
+  margin-bottom:18px;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-section{
+  background:var(--spruce-950);
+  color:#eafaf0;
+  border-radius:28px;
+  margin:0 auto;
+  max-width:calc(var(--maxw) - 0px);
+  padding:64px 56px;
+  position:relative;
+  overflow:hidden;
+}
+.contact-section::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 500px 300px at 90% 0%, rgba(92,174,120,0.28), transparent 60%);
+  pointer-events:none;
+}
+.contact-inner{
+  position:relative; z-index:1;
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:50px;
+}
+.contact-section h2{ font-size:clamp(26px,3.6vw,34px); color:#fff; font-weight:600; }
+.contact-section .section-sub2{ color:#a9d2b8; margin-top:14px; font-size:15.5px; max-width:440px; }
+.contact-list{ margin-top:30px; display:flex; flex-direction:column; gap:14px; }
+.contact-row{
+  display:flex; align-items:center; gap:14px;
+  font-size:14.5px;
+  color:#eafaf0;
+}
+.contact-row .ic{
+  width:38px; height:38px; border-radius:10px;
+  background:rgba(255,255,255,0.08);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.contact-row a:hover{ color:var(--spruce-400); }
+
+/* Contact form (front-end only demo — see JS comment) */
+.contact-form{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);
+  padding:26px;
+  backdrop-filter:blur(6px);
+}
+.form-row{ margin-bottom:16px; }
+.form-row label{
+  display:block; font-family:var(--font-mono);
+  font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+  color:#8fbfa2; margin-bottom:8px;
+}
+.form-row input, .form-row textarea{
+  width:100%;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  color:#fff;
+  font-family:var(--font-body);
+  font-size:14.5px;
+  transition:border-color 0.2s ease, background 0.2s ease;
+}
+.form-row input::placeholder, .form-row textarea::placeholder{ color:#6f9a80; }
+.form-row input:focus, .form-row textarea:focus{
+  outline:none;
+  border-color:var(--spruce-400);
+  background:rgba(255,255,255,0.1);
+}
+.form-row textarea{ resize:vertical; min-height:96px; }
+.btn-submit{
+  width:100%;
+  background:var(--spruce-500);
+  color:#08150f;
+  border:none;
+  padding:14px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  transition:background 0.2s ease, transform 0.2s ease;
+}
+.btn-submit:hover{ background:#71c58e; transform:translateY(-2px); }
+.form-note{
+  font-size:12.5px; color:#7fa891; margin-top:12px; text-align:center;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  padding:44px 0 36px;
+  text-align:center;
+}
+footer .foot-name{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--ink-500);
+}
+.back-to-top{
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:14px;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--spruce-600);
+}
+.back-to-top:hover{ color:var(--spruce-800); }
+
+/* reveal-on-scroll utility */
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:920px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-card{ max-width:360px; margin:0 auto; }
+  .about-grid{ grid-template-columns:1fr; gap:44px; }
+  .split-two{ grid-template-columns:1fr; }
+  .contact-inner{ grid-template-columns:1fr; }
+  .contact-section{ border-radius:20px; padding:44px 26px; margin:0 20px; }
+}
+@media (max-width:760px){
+  .nav-links{
+    position:fixed; top:64px; left:0; right:0;
+    flex-direction:column; align-items:stretch;
+    background:var(--paper);
+    padding:12px 20px 24px;
+    border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-md);
+    transform:translateY(-130%);
+    opacity:0;
+    transition:transform 0.3s ease, opacity 0.3s ease;
+  }
+  .nav-links.open{ transform:translateY(0); opacity:1; }
+  .nav-links a{ padding:14px 10px; border-bottom:1px solid var(--line); border-radius:0; }
+  .nav-cta{ margin-left:0; text-align:center; margin-top:6px; }
+  .nav-toggle{ display:flex; }
+  .about-stats{ grid-template-columns:1fr 1fr; }
+  section{ padding:72px 0; }
+  .hero{ padding:140px 0 72px; }
+}
+@media (max-width:520px){
+  .wrap{ padding:0 20px; }
+  .about-stats{ grid-template-columns:1fr; }
+  .exp-top{ flex-direction:column; align-items:flex-start; }
+  .contact-section{ padding:36px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo"><span class="dot">●</span> RACHEL P MARQUEZ</a>
+    <!-- EDIT NAME ABOVE if needed -->
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HOME / HERO
+     EDIT: headline, tagline, photo, quick stats
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status-pill"><span class="pulse"></span> Open to new opportunities</div>
+      <h1>Keeping systems running,<br>and <span class="accent">people supported.</span></h1>
+      <!-- EDIT HERO HEADLINE ABOVE -->
+      <p class="hero-lede">
+        I'm Rachel P Marquez — an IT & Application Support specialist with almost two decades
+        across help desk operations, QA testing, and broadcast media systems.
+        I diagnose fast, document clearly, and keep customers calm while the fix gets done.
+      </p>
+      <!-- EDIT HERO SUBTEXT ABOVE -->
+      <div class="hero-meta">
+        <span>📍 Miaoli City, Taiwan</span>
+        <span>💼 <a href="https://www.linkedin.com/in/rachelpm/">LinkedIn: Rachel P Marquez</a></span>
+        <span>✉️ marquezrachelp@gmail.com</span>
+      </div>
+      <!-- EDIT CONTACT DETAILS ABOVE -->
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#experience" class="btn btn-ghost">View experience</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <div class="hero-card-top">
+        <span>rachel@support-status</span>
+        <span class="hero-card-dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="hero-photo-wrap">
+        <!-- EDIT: replace src below with a path to your own photo, e.g. "photo.jpg" -->
+        <img src="RM.jpg" alt="Portrait of Rachel P Marquez" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#5cae78;font-family:monospace;font-size:13px;text-align:center;padding:20px\'>Add your photo here<br>(edit hero-photo-wrap in HTML)</div>'">
+      </div>
+      <div class="hero-card-row"><span>Experience</span><b>18+ years</b></div>
+      <div class="hero-card-row"><span>Focus</span><b>IT / App Support</b></div>
+      <div class="hero-card-row"><span>Status</span><b class="ok">● Available</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Scrolling tool strip -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="stripTrack">
+    <span>Zendesk</span><span>Freshdesk</span><span>Salesforce</span><span>JIRA</span>
+    <span>LogMeIn Rescue</span><span>Zoom</span><span>MS Teams</span><span>Trello</span>
+    <span>Opera PMS</span><span>TCP/IP & DNS</span><span>qTest</span><span>Tricentis</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT
+     EDIT: bio copy, stats, mini-timeline highlights
+     ============================================================ -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">About</div>
+      <h2 class="section-title">Support isn't just fixing tickets.</h2>
+      <p class="section-sub">It's the documentation, the escalation judgment, and the follow-through that make a system trustworthy.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="about-lead">
+          My path started in <strong>broadcast media</strong> — quality-checking tape, archiving
+          footage, and keeping ingest pipelines moving at ABS-CBN and CNN Philippines. That precision
+          carried straight into <strong>technical support</strong>, where I've spent the last
+          decade-plus diagnosing hardware and software issues, running QA before releases, and
+          managing help desk queues against tight SLAs for global hospitality and healthcare-tech clients.
+        </p>
+        <!-- EDIT ABOUT PARAGRAPH ABOVE -->
+
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">18+</div><div class="stat-label">Years of experience</div></div>
+          <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">Companies & industries</div></div>
+          <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">ITIL v3 certification</div></div>
+        </div>
+      </div>
+
+      <div class="about-timeline-mini reveal">
+        <div class="tl-item">
+          <div class="tl-role">IT Field Support Engineer</div>
+          <div class="tl-org">Total Risc Technology · 2025</div>
+          <p>Warehouse spares management, stock audits, onsite break-fix hardware support.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-role">Senior Application Support Specialist</div>
+          <div class="tl-org">Book4Time · 2019–2025</div>
+          <p>SLA-driven queue management, Tier 2 escalation, regression & beta testing.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-role">Manager, Technical Support</div>
+          <div class="tl-org">Crisalix Virtual Aesthetics · 2017–2018</div>
+          <p>Reported to the CEO; led hiring, training, and global omnichannel support.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-role">Media & broadcast roles</div>
+          <div class="tl-org">CNN PH · ABS-CBN · 2006–2017</div>
+          <p>Ingest, archival, and video QA across a 10+ year broadcast media career.</p>
+        </div>
+        <!-- EDIT MINI-TIMELINE ITEMS ABOVE -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     EDIT: add/remove skill cards or tags freely
+     ============================================================ -->
+<section id="skills" style="background:var(--mint-50);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Skills</div>
+      <h2 class="section-title">What I bring to a support desk</h2>
+      <p class="section-sub">A working technical toolkit built across help desk, QA, and industry-specific platforms.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">01</div>
+        <h3>Help Desk & Troubleshooting</h3>
+        <div class="tag-row">
+          <span class="tag">PC Hardware</span><span class="tag">Software Troubleshooting</span>
+          <span class="tag">Ticket Triage</span><span class="tag">Documentation</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">02</div>
+        <h3>Remote Support Tools</h3>
+        <div class="tag-row">
+          <span class="tag">LogMeIn Rescue</span><span class="tag">Bomgar</span>
+          <span class="tag">Zoom</span><span class="tag">MS Teams</span><span class="tag">TeamViewer</span><span class="tag">VNC</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">03</div>
+        <h3>QA & Methodologies</h3>
+        <div class="tag-row">
+          <span class="tag">qTest</span><span class="tag">Tricentis</span>
+          <span class="tag">Smoke Testing</span><span class="tag">Regression Testing</span><span class="tag">Agile / JIRA</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">04</div>
+        <h3>CRM & Helpdesk Platforms</h3>
+        <div class="tag-row">
+          <span class="tag">Zendesk</span><span class="tag">Freshdesk</span>
+          <span class="tag">Salesforce</span><span class="tag">BambooHR</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">05</div>
+        <h3>Communication & Chat</h3>
+        <div class="tag-row">
+          <span class="tag">Slack</span><span class="tag">Avaya</span><span class="tag">Genesys</span>
+          <span class="tag">RingCentral</span><span class="tag">Olark Chat</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">06</div>
+        <h3>Industry-Specific Systems</h3>
+        <div class="tag-row">
+          <span class="tag">Opera PMS</span><span class="tag">Micros</span>
+          <span class="tag">Shift4</span><span class="tag">Elavon</span><span class="tag">Adyen</span><span class="tag">FreedomPay</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">07</div>
+        <h3>Infrastructure & Storage</h3>
+        <div class="tag-row">
+          <span class="tag">NAS</span><span class="tag">MAMS</span><span class="tag">Betacam</span>
+          <span class="tag">DVC</span><span class="tag">LTO Tapes</span><span class="tag">TCP/IP & DNS</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">08</div>
+        <h3>Core Competencies</h3>
+        <div class="tag-row">
+          <span class="tag">Leadership</span><span class="tag">Problem Solving</span>
+          <span class="tag">Adaptability</span><span class="tag">Attention to Detail</span>
+	</div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">09</div>
+        <h3>AI & Emerging Tech</h3>
+        <div class="tag-row">
+          <span class="tag">Prompt Engineering</span><span class="tag">Generative Ai</span>
+          <span class="tag">AI Workflows</span><span class="tag">LLM Tools</span>
+
+        </div>
+      </div>
+      <!-- EDIT / ADD SKILL CARDS ABOVE — copy a .skill-card block to add more -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE
+     EDIT: roles, dates, and bullet points below
+     ============================================================ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experience</div>
+      <h2 class="section-title">Work history</h2>
+      <p class="section-sub">Almost two decades spanning IT support, QA, and broadcast media operations.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">IT Field Support Engineer</div>
+            <div class="exp-date">Oct – Dec 2025</div>
+          </div>
+          <div class="exp-org">Total Risc Technology — TRT Taiwan Ltd.</div>
+          <ul class="exp-list">
+            <li><b>Inventory & Spares Management:</b> Managed inbound and outbound warehouse spare parts, ensuring accurate tracking, safe storage, and timely deliveries to field engineers and clients.</li>
+            <li><b>Stock Auditing & Reconciliation:</b> Conducted quarterly stock takes across local and service partner warehouses; collaborated with VCAs and BDAs to resolve discrepancies.</li>
+            <li><b>Onsite Hardware Maintenance:</b> Provided hands-on break-fix hardware support, including hot-swap hard drive replacements and cable reseating.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card collapsed">
+          <div class="exp-top">
+            <div class="exp-role">Senior Application Support Specialist</div>
+            <div class="exp-date">2019 – 2025</div>
+          </div>
+          <div class="exp-org">Book4Time</div>
+          <ul class="exp-list">
+            <li><b>Queue & SLA Management:</b> Proactively monitored phone and email support channels, consistently meeting and exceeding SLAs.</li>
+            <li><b>Issue Resolution & Escalation:</b> Diagnosed, replicated, and documented complex customer issues; resolved or escalated to Tier 2 support.</li>
+            <li><b>Technical Troubleshooting:</b> Analyzed ASP logs and performed remote desktop troubleshooting via Zoom and MS Teams.</li>
+            <li><b>Quality Assurance:</b> Conducted regression and beta smoke testing before software releases.</li>
+            <li><b>Product Improvement:</b> Identified system limitations and created detailed feature requests with product teams.</li>
+            <li><b>Team Support:</b> Mentored new team members to help them ramp up quickly.</li>
+          </ul>
+          <button class="exp-toggle" onclick="toggleExp(this)">Show more ▾</button>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Manager, Technical Support</div>
+            <div class="exp-date">2017 – 2018</div>
+          </div>
+          <div class="exp-org">Crisalix Virtual Aesthetics</div>
+          <ul class="exp-list">
+            <li><b>Leadership & Reporting:</b> Reported directly to the CEO; managed end-to-end recruitment, training, and monthly performance reports.</li>
+            <li><b>Omnichannel Support:</b> Delivered high-level technical support to surgeons worldwide via phone, email (Freshdesk), and live chat (Olark).</li>
+            <li><b>QA & Bug Tracking:</b> Executed QA and beta software testing, logging defects in Trello for the dev team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Technical Support Engineer</div>
+            <div class="exp-date">2016 – 2017</div>
+          </div>
+          <div class="exp-org">Avid Philippines</div>
+          <ul class="exp-list">
+            <li><b>Global Tier 1 Support:</b> Owned end-to-end case lifecycles within Salesforce via phone and email.</li>
+            <li><b>Lab Replication & QA:</b> Used physical break-and-fix labs to distinguish software bugs from expected behavior.</li>
+            <li><b>Network Troubleshooting:</b> Applied TCP/IP, routing, and DNS knowledge to resolve connectivity issues.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Media Management Officer I</div>
+            <div class="exp-date">2012 – 2016</div>
+          </div>
+          <div class="exp-org">CNN Philippines</div>
+          <ul class="exp-list">
+            <li><b>Feed & Ingest Management:</b> Digitized raw media and monitored live feeds (LiveU, Reuters).</li>
+            <li><b>Archival & Routing:</b> Managed video archival via Harris FTP servers and Harris Nucleus.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Team Leader / Shift Head</div>
+            <div class="exp-date">2011 – 2012</div>
+          </div>
+          <div class="exp-org">The Big Dipper Digital Content & Design</div>
+          <ul class="exp-list">
+            <li><b>Operations & Leadership:</b> Supervised Ingest and Video Quality Control teams; managed shift schedules and onboarding.</li>
+            <li><b>Asset Lifecycle:</b> Oversaw cloud storage verification, archiving, and secure data deletion workflows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Video Quality Specialist</div>
+            <div class="exp-date">2006 – 2011</div>
+          </div>
+          <div class="exp-org">ABS-CBN Broadcasting Corporation</div>
+          <ul class="exp-list">
+            <li><b>QA & Archive Editor (2009–2011):</b> Logged audio/video discrepancies and managed metadata submission to MAMS.</li>
+            <li><b>Video Ingest Operator (2006–2009):</b> Converted legacy analog formats (DVC, Betacam, Reel/VHS) to digital using Dalet software.</li>
+          </ul>
+        </div>
+      </div>
+      <!-- EDIT / ADD EXPERIENCE BLOCKS ABOVE — copy an .exp-item block to add more -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION + CERTIFICATIONS
+     EDIT: degree, school, and certification list
+     ============================================================ -->
+<section id="education" style="background:var(--mint-50);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Education &amp; Certifications</div>
+      <h2 class="section-title">Foundations & continued learning</h2>
+      <p class="section-sub">Formal education paired with ongoing certifications in IT service management and emerging tech.</p>
+    </div>
+
+    <div class="split-two">
+      <div class="info-card reveal" id="education-card">
+        <h3><span class="ic">🎓</span> Education</h3>
+        <div class="edu-block">
+          <div class="edu-degree">Bachelor of Science in Information &amp; Technology</div>
+          <div class="edu-school">Asian College of Science &amp; Technology</div>
+        </div>
+        <!-- EDIT EDUCATION DETAILS ABOVE -->
+      </div>
+
+      <div class="info-card reveal" id="certifications">
+        <h3><span class="ic">📜</span> Certifications</h3>
+        <div class="badge-primary">✓ ITIL v3 Foundation Certified — 2020</div>
+        <ul class="cert-list">
+          <li><span class="cert-name">Basic Mandarin Language — Chinese Language Center, Wenzao</span><span class="cert-year">2025</span></li>
+          <li><span class="cert-name">Introduction to Generative AI — Google</span><span class="cert-year">2024</span></li>
+          <li><span class="cert-name">Technical Support Fundamentals — Google</span><span class="cert-year">2024</span></li>
+          <li><span class="cert-name">Learning IT Help Desk Basics — Udemy</span><span class="cert-year">2023</span></li>
+        </ul>
+        <!-- EDIT CERTIFICATIONS ABOVE — adjust years/labels as needed -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     EDIT: contact details. Form is front-end only (see JS note).
+     ============================================================ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-section reveal">
+      <div class="contact-inner">
+        <div>
+          <div class="eyebrow" style="color:#8fbfa2;">Contact</div>
+          <h2>Let's talk about your open role.</h2>
+          <p class="section-sub2">
+            Based in Miaoli City, Taiwan — open to on-site, hybrid, or remote IT & application
+            support positions. I usually reply within a day.
+          </p>
+          <div class="contact-list">
+            <div class="contact-row"><span class="ic">✉️</span> <a href="mailto:marquezrachelp@gmail.com">marquezrachelp@gmail.com</a></div>
+            <div class="contact-row"><span class="ic">💼</span> <a href="https://www.linkedin.com/in/rachelpm/">LinkedIn: Rachel P Marquez</a></div>
+            <div class="contact-row"><span class="ic">📍</span> Miaoli City, Taiwan</div>
+          </div>
+          <!-- EDIT CONTACT DETAILS ABOVE -->
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="form-row">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" type="email" placeholder="you@company.com" required>
+          </div>
+          <div class="form-row">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" placeholder="Tell me about the role..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send message</button>
+          <p class="form-note" id="formNote">This form opens your email client — no data is sent anywhere else.</p>
+        </form>
+        <!--
+          NOTE: This is a static HTML file with no backend/server, so the form
+          cannot actually send email on its own. The JS below opens the user's
+          default email app pre-filled with the message (a "mailto:" link).
+          To receive real submissions, connect this form to a service like
+          Formspree, Getform, or your own backend, and change the JS accordingly.
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-name">© <span id="year"></span> Rachel Marquez. Built with HTML, CSS &amp; JavaScript.</div>
+    <!-- EDIT FOOTER TEXT ABOVE -->
+    <a href="#home" class="back-to-top">↑ Back to top</a>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   JAVASCRIPT — vanilla only, no external libraries
+   ============================================================ */
+
+// Auto-update footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Sticky nav shadow on scroll
+const siteNav = document.getElementById('siteNav');
+window.addEventListener('scroll', () => {
+  siteNav.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+// Close mobile menu after clicking a link
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+// Duplicate the scrolling tool strip content so the marquee loops seamlessly
+const stripTrack = document.getElementById('stripTrack');
+stripTrack.innerHTML += stripTrack.innerHTML;
+
+// Scroll-reveal animation using IntersectionObserver
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// Expand/collapse "Show more" on the Book4Time experience card
+function toggleExp(btn){
+  const card = btn.closest('.exp-card');
+  const collapsed = card.classList.toggle('collapsed');
+  btn.textContent = collapsed ? 'Show more ▾' : 'Show less ▴';
+}
+
+// Contact form: opens a pre-filled email (mailto) since this is a static file.
+// EDIT the address below if you want submissions to go to a different inbox.
+const contactForm = document.getElementById('contactForm');
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const msg = document.getElementById('cf-msg').value.trim();
+
+  const to = 'marquezrachelp@gmail.com'; // EDIT recipient email here
+  const subject = encodeURIComponent('Portfolio contact from ' + name);
+  const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
+
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+  const note = document.getElementById('formNote');
+  note.textContent = 'Opening your email client...';
+});
+</script>
+
+</body>
+</html>
